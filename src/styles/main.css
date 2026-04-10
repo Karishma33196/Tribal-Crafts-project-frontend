@@ -1,0 +1,114 @@
+/* Global */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f5f3ee;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background-color: #1b4332;
+  color: white;
+}
+
+.navbar h2 {
+  margin: 0;
+  color: #d8f3dc;
+}
+
+.navbar a {
+  margin-left: 15px;
+  text-decoration: none;
+  color: #d8f3dc;
+}
+
+.navbar a:hover {
+  color: white;
+}
+
+/* Container */
+.container {
+  padding: 20px;
+}
+
+/* Product Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 10px 0;
+}
+
+.card p {
+  color: #444;
+}
+
+/* Button */
+button {
+  padding: 8px 12px;
+  background-color: #1b4332;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #2d6a4f;
+}
+
+/* Form */
+form {
+  max-width: 400px;
+  margin: 40px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+/* Product Details */
+.product-container {
+  padding: 30px;
+}
+
+.product-container img {
+  width: 250px;
+}
+
+/* Cart */
+.cart-box {
+  max-width: 600px;
+  margin: 30px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
