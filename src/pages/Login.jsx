@@ -16,7 +16,20 @@ function Login() {
       login(res.data);
       navigate("/");
     } catch (err) {
-      alert("Login failed");
+      let errorMessage = "Login failed";
+      
+      if (err.response && err.response.data) {
+        if (typeof err.response.data === 'string') {
+          errorMessage = err.response.data;
+        } else if (err.response.data.message) {
+          errorMessage = err.response.data.message;
+        }
+      } else if (err.message) {
+        errorMessage = err.message;
+      }
+      
+      alert(errorMessage);
+      console.error(err);
     }
   };
 

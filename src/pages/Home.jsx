@@ -8,17 +8,24 @@ function Home() {
   useEffect(() => {
     API.get("/products")
       .then(res => setProducts(res.data))
-      .catch(() => alert("Error loading products"));
+      .catch((err) => {
+        console.error("Error loading products", err);
+        alert("Error loading products");
+      });
   }, []);
 
   return (
     <div className="container">
-      <h2>Products</h2>
+      <h2>Featured Tribal Products</h2>
 
       <div className="grid">
-        {products.map(p => (
-          <ProductCard key={p.id} product={p} />
-        ))}
+        {products.length === 0 ? (
+          <p>No products available. Please ensure your backend is running.</p>
+        ) : (
+          products.map(p => (
+            <ProductCard key={p.id} product={p} />
+          ))
+        )}
       </div>
     </div>
   );

@@ -20,6 +20,7 @@ function Navbar() {
           <>
             <Link to="/">Home</Link>
             <Link to="/cart">Cart</Link>
+            <Link to="/orders">Orders</Link>
             <button onClick={handleLogout} style={{ marginLeft: "10px", cursor: "pointer" }}>Logout</button>
           </>
         ) : (

@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import API from "../api/axios";
 
 function Register() {
+  const navigate = useNavigate();
   const [data, setData] = useState({
     name: "",
     email: "",
@@ -15,8 +17,26 @@ function Register() {
     try {
       await API.post("/auth/register", data);
       alert("Registered successfully");
-    } catch {
-      alert("Error");
+      navigate("/login");
+    } catch (err) {
+      let errorMessage = "Registration failed";
+      
+      if (err.response && err.response.data) {
+        if (typeof err.response.data === 'string') {
+          errorMessage = err.response.data;
+        } else if (err.response.data.message) {
+          errorMessage = err.response.data.message;
+        } else if (typeof err.response.data === 'object') {
+          // Handle validation errors map
+          const errors = Object.values(err.response.data).join("\\n");
+          if (errors) errorMessage = errors;
+        }
+      } else if (err.message) {
+        errorMessage = err.message;
+      }
+      
+      alert(errorMessage);
+      console.error(err);
     }
   };
 
