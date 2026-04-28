@@ -148,6 +148,9 @@ code {
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -168,10 +171,11 @@ code {
 form {
   display: flex;
   flex-direction: column;
-  max-width: 400px;
-  margin: 40px auto;
-  gap: 20px;
-  padding: 30px;
+  max-width: 460px;
+  width: 100%;
+  margin: 60px auto;
+  gap: 24px;
+  padding: 40px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--card-bg);

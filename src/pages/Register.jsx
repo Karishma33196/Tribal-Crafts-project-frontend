@@ -42,7 +42,10 @@ function Register() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Register</h2>
+      <div style={{ textAlign: "center", marginBottom: "10px" }}>
+        <h2 style={{ marginBottom: "5px" }}>Create an Account</h2>
+        <p style={{ color: "var(--text)", fontSize: "14px" }}>Join the TribalCrafts community today.</p>
+      </div>
 
       <input placeholder="Name" onChange={e => setData({...data, name:e.target.value})}/>
       <input placeholder="Email" onChange={e => setData({...data, email:e.target.value})}/>

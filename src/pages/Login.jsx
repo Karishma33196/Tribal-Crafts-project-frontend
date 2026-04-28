@@ -35,7 +35,10 @@ function Login() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Login</h2>
+      <div style={{ textAlign: "center", marginBottom: "10px" }}>
+        <h2 style={{ marginBottom: "5px" }}>Welcome Back</h2>
+        <p style={{ color: "var(--text)", fontSize: "14px" }}>Please enter your details to sign in.</p>
+      </div>
 
       <input
         placeholder="Email"
