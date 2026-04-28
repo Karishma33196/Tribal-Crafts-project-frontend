@@ -58,7 +58,12 @@ function ProductDetails() {
     <div className="container" style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
       <div className="card" style={{ maxWidth: "600px", width: "100%", alignItems: "center" }}>
         <h2>{product.name}</h2>
-        <img src={product.imageUrl} style={{ width: "100%", maxHeight: "400px", objectFit: "cover" }} alt={product.name} />
+        <img 
+          src={product.imageUrl || "/images/warli_painting.png"} 
+          onError={(e) => { e.target.onerror = null; e.target.src = "/images/warli_painting.png" }}
+          style={{ width: "100%", maxHeight: "400px", objectFit: "cover", borderRadius: "8px" }} 
+          alt={product.name} 
+        />
         <p style={{ marginTop: "20px", fontSize: "1.1rem" }}>{product.description}</p>
         <h3 style={{ color: "var(--accent)", fontSize: "1.8rem" }}>₹{product.price}</h3>
 
